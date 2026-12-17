@@ -1,0 +1,19 @@
+{
+  "name": "yingbao-night-shift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yingbao Night Shift morning-brief agent: Omega workflow supervising Tirion fixes, gated by SonarQube Cloud.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node src/check.js"
+  },
+  "dependencies": {
+    "@future-agi/omega": "1.4.1",
+    "@future-agi/omega-core": "1.4.1",
+    "@future-agi/omega-memory": "1.4.1"
+  }
+}
