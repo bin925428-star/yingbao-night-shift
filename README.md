@@ -8,10 +8,40 @@ brief: what it fixed, what it could not fix, and what needs a human decision.
 ## How it works
 
 ```
-Scout (checks) -> Triage -> Fixer (Tirion) -> SonarQube quality gate -> Reporter (morning brief)
+Scout (checks) -> Triage -> Fixer (Tirion) -> Reporter (morning brief)
 ```
 
-- **Scout** runs deterministic checks (outdated/vulnerable dependencies,
+- **Scout** runs deterministic checks (readme drift, dependencies, vulnerabilities), emits findings list.
+- **Triage** sorts findings by severity (high>medium>low) and fixable (fixable first).
+- **Fixer** picks first fixable finding, calls `tirion` with minimal prompt, runs npm test, doss not commit.
+- **Reporter** writes morning brief (HTML + plain text) from run logs.
+
+## Usage
+
+### Dry run (no external calls)
+```bash
+npm run brief
+# or
+node src/cli.js --dry-run --out /tmp/night-brief
+```
+
+### Real night shift
+```bash
+npm run night -- --repos .,./other-repo --rounds 2
+```
+
+### Resume from checkpoint
+```bash
+npm run night -- --repos . --resume
+```
+
+## Quality gate
+
+The night shift does NOT merge PRs automatically. Code-logic changes must pass SonarQube Cloud quality gate.
+
+## Tools used
+
+ (outdated/vulnerable dependencies,
   new issues, README-vs-code drift, open SonarQube issues) and emits a
   structured findings list. Facts come from tool output, not the model.
 - **Fixer** picks one low-risk finding per round and calls **Tirion**
@@ -44,6 +74,10 @@ Requires Node >= 22.18.
 ```bash
 npm install
 npm run check   # verifies Omega packages; pings the model gateway if configured
+npm test        # unit tests
+npm run brief   # dry-run patrol + morning brief, no fixes applied
+node src/cli.js --rounds 12 --interval-min 35 --out runs/2026-12-20  # overnight
+node src/cli.js --resume --out runs/2026-12-20  # resume after pull-the-plug
 ```
 
 Model gateway (any OpenAI-compatible endpoint):
@@ -55,10 +89,10 @@ export FREELLMAPI_KEY="..."   # never commit keys
 
 ## Status
 
-Day 1 skeleton (2026-12-17): repository, Omega 1.4.1 install verified,
-environment check. Scout/Fixer/Reporter land during the hackathon week,
-followed by a >=6h unattended overnight run whose logs and morning brief
-will be committed under `runs/`.
+Scout/Fixer/Reporter built with Tirion (2026-12-17), 17 unit tests green,
+dry-run morning brief verified. Still to come: the >=6h unattended
+overnight run (logs + brief committed under `runs/`), pull-the-plug demo
+video, and final submission.
 
 ## License
 

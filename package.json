@@ -9,7 +9,10 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "check": "node src/check.js"
+    "check": "node src/check.js",
+    "test": "node --test test/*.test.js",
+    "night": "node src/cli.js",
+    "brief": "node src/cli.js --dry-run"
   },
   "dependencies": {
     "@future-agi/omega": "1.4.1",
