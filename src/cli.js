@@ -19,10 +19,10 @@ for (let i = 0; i < args.length; i++) {
       opts.repos = args[++i].split(',');
       break;
     case '--rounds':
-      opts.rounds = parseInt(args[++i], 10);
+      opts.rounds = Number.parseInt(args[++i], 10);
       break;
     case '--interval-min':
-      opts.intervalMin = parseInt(args[++i], 10);
+      opts.intervalMin = Number.parseInt(args[++i], 10);
       break;
     case '--out':
       opts.out = args[++i];
@@ -50,7 +50,7 @@ if (opts.repos.length === 0) {
 }
 
 // Run night shift
-(async () => {
+void (async () => {
   try {
     const summary = await runNight({ repos: opts.repos, rounds: opts.rounds, intervalMs: opts.intervalMin * 60000, outDir: opts.out, dryRun: opts.dryRun, resume: opts.resume });
 
